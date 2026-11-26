@@ -131,9 +131,9 @@ function openGiftDialog(card) {
     const dialog = document.getElementById('gift-dialog');
     const form = document.getElementById('gift-form');
     const note = document.getElementById('gift-note');
-    const giver = document.querySelector('[data-owner][aria-pressed="true"]').dataset.owner;
     const recipient = card.closest('[data-wallet]').dataset.wallet;
-    document.getElementById('gift-title').textContent = `送给${recipient}一张${card.dataset.couponName}`;
+    const giver = recipient === '楚楚' ? '高老师' : '楚楚';
+    document.getElementById('gift-title').textContent = `${giver}送给${recipient}一张${card.dataset.couponName}`;
     form.reset();
     document.getElementById('gift-cancel').onclick = () => dialog.close();
     form.onsubmit = event => {
@@ -816,55 +816,9 @@ function listenToMessageChanges() {
 }
 
 
-function initializeWallet() {
-    const ownerButtons = Array.from(document.querySelectorAll('[data-owner]'));
-    const wallets = document.querySelectorAll('[data-wallet]');
-    const switchButton = document.getElementById('gift-switch');
-    const heading = document.getElementById('wallet-heading');
-    const personLabel = document.getElementById('wallet-person-label');
-    let owner = localStorage.getItem('tickets-owner');
-    let gifting = false;
-
-    function showWallet() {
-        const chosen = ownerButtons.some(button => button.dataset.owner === owner);
-        const recipient = ownerButtons.find(button => button.dataset.owner !== owner)?.dataset.owner;
-        const shown = gifting ? recipient : owner;
-        document.body.dataset.gifting = String(gifting);
-        for (const button of ownerButtons) {
-            button.setAttribute('aria-pressed', String(button.dataset.owner === owner));
-        }
-        for (const wallet of wallets) {
-            wallet.hidden = !chosen || wallet.dataset.wallet !== shown;
-        }
-        personLabel.textContent = chosen ? '当前使用者' : '这部手机是谁在用？';
-        heading.hidden = switchButton.hidden = !chosen;
-        if (!chosen) return;
-        heading.textContent = gifting ? '送给' + recipient : owner + '的餐券';
-        switchButton.textContent = gifting ? '返回我的餐券' : '送餐券给' + recipient;
-        switchButton.setAttribute('aria-pressed', String(gifting));
-        const speaker = document.querySelector('input[name="speaker"][value="' + owner + '"]');
-        if (speaker) speaker.checked = true;
-    }
-
-    for (const button of ownerButtons) {
-        button.addEventListener('click', () => {
-            owner = button.dataset.owner;
-            localStorage.setItem('tickets-owner', owner);
-            gifting = false;
-            showWallet();
-        });
-    }
-    switchButton.addEventListener('click', () => {
-        gifting = !gifting;
-        showWallet();
-    });
-    showWallet();
-}
-
 // --- Initialization and Event Listeners ---
 function initializePage() {
     document.getElementById('shared-notes').hidden = !useEmulator;
-    initializeWallet();
     // Theme setup
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);

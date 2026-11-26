@@ -116,15 +116,9 @@ nav a:hover, summary:hover { color: var(--red); text-decoration: underline; text
 #sync-status { color: var(--muted); margin: 9px 0 0; font-size: 12px; }
 .desk { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(270px, .95fr); align-items: start; gap: clamp(24px, 3.5vw, 54px); margin: 26px 0 64px; }
 .wallet-column, .coupon-grid, .calendar-panel { min-width: 0; }
-.profile-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.profile-choice { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-#wallet-person-label { color: var(--muted); font-size: 14px; }
-.person-options { display: inline-flex; padding: 3px; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; }
-.person-options button { padding: 4px 16px; min-height: 40px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-.person-options button[aria-pressed="true"] { color: var(--surface); background: var(--ink); }
-.gift-switch { font-size: 14px; color: var(--red); font-weight: 650; min-height: 44px; padding-inline: 8px; text-decoration: underline; text-underline-offset: 4px; }
 .section-title { font: 700 clamp(24px, 2.35vw, 35px)/1.3 var(--serif); letter-spacing: -.055em; }
-.wallet-title { margin: 22px 0 16px; }
+.wallet-title { margin-bottom: 16px; }
+[data-wallet] + [data-wallet] { margin-top: 28px; }
 .coupon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 308px), 1fr)); gap: 14px; }
 .coupon-card {
     --ticket-tint: #e7ecde;
@@ -160,13 +154,12 @@ html[data-theme="dark"] .coupon-card { --ticket-tint: var(--wash); }
 }
 .balance { font-size: 12px; white-space: nowrap; }
 .balance strong { display: inline-block; font: 700 23px/1 Georgia, serif; font-variant-numeric: tabular-nums; }
-.use-coupon, .give-coupon, #send-message, .dialog-actions button[type="submit"] {
+.use-coupon, #send-message, .dialog-actions button[type="submit"] {
     border-radius: 5px; background: var(--teal); color: var(--surface);
     font-size: 14px; font-weight: 650; min-height: 44px; padding: 8px 10px; white-space: nowrap;
 }
+.give-coupon { min-height: 44px; color: var(--red); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .use-coupon:disabled, .give-coupon:disabled, #send-message:disabled { opacity: .5; }
-.give-coupon, body[data-gifting="true"] .use-coupon { display: none; }
-body[data-gifting="true"] .give-coupon { display: block; background: var(--red); }
 .gift-history { grid-column: 1 / -1; border-top: 1px solid var(--rule); font-size: 13px; padding-inline: 15px; }
 .gift-history summary { cursor: pointer; padding: 9px 0; color: var(--muted); }
 .gift-history ul { margin: 0 0 12px; padding-left: 18px; }
@@ -241,12 +234,7 @@ input[type="text"], textarea {
     #sync-status { font-size: 11px; }
     .desk { display: flex; flex-direction: column; gap: 28px; margin-top: 17px; }
     .wallet-column, .calendar-panel { width: 100%; }
-    .wallet-title { margin: 12px 0; }
-    .profile-choice { gap: 6px; }
-    #wallet-person-label { font-size: 12px; }
-    .person-options button { padding-inline: 12px; }
-    .profile-line { gap: 4px; }
-    .gift-switch { padding-inline: 4px; font-size: 13px; }
+    .wallet-title { margin-bottom: 12px; }
     .coupon-grid { grid-template-columns: 1fr; gap: 10px; }
     .ticket-main { padding: 12px; gap: 9px; }
     .ticket-main h3 { font-size: 21px; }

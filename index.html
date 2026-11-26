@@ -32,100 +32,105 @@
         <p id="sync-status" role="status" hidden></p>
         <div class="desk">
             <div id="wallet" class="wallet-column">
-                <div class="profile-line">
-                    <div class="profile-choice" role="group" aria-labelledby="wallet-person-label">
-                        <span id="wallet-person-label">这部手机是谁在用？</span>
-                        <div class="person-options">
-                            <button data-owner="楚楚" aria-pressed="false">楚楚</button>
-                            <button data-owner="高老师" aria-pressed="false">高老师</button>
-                        </div>
-                    </div>
-                    <button id="gift-switch" class="gift-switch" hidden>送给对方</button>
-                </div>
-                <h2 id="wallet-heading" class="section-title wallet-title" hidden>我的餐券夹</h2>
                 <fieldset id="synced-controls" disabled>
                     <legend class="visually-hidden">餐券和留言</legend>
-                    <section data-wallet="楚楚" aria-label="楚楚的餐券" hidden>
+                    <section data-wallet="楚楚" aria-labelledby="chuchu-wallet-title">
+                        <h2 id="chuchu-wallet-title" class="section-title wallet-title">楚楚的餐券</h2>
                         <div class="coupon-grid">
                             <article class="coupon-card" data-coupon-id="cake" data-coupon-name="小蛋糕券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/cake.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>小蛋糕券</h3>
+                                    <div>
+                                        <h3>小蛋糕券</h3>
+                                        <button class="give-coupon" aria-label="送给楚楚一张小蛋糕券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张小蛋糕券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给楚楚一张小蛋糕券">送一张</button>
                                 </div>
                             </article>
                             <article class="coupon-card" data-coupon-id="salmon" data-coupon-name="三文鱼券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/salmon.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>三文鱼券</h3>
+                                    <div>
+                                        <h3>三文鱼券</h3>
+                                        <button class="give-coupon" aria-label="送给楚楚一张三文鱼券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张三文鱼券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给楚楚一张三文鱼券">送一张</button>
                                 </div>
                             </article>
                             <article class="coupon-card" data-coupon-id="milk-tea" data-coupon-name="奶茶券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/milk-tea.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>奶茶券</h3>
+                                    <div>
+                                        <h3>奶茶券</h3>
+                                        <button class="give-coupon" aria-label="送给楚楚一张奶茶券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张奶茶券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给楚楚一张奶茶券">送一张</button>
                                 </div>
                             </article>
                             <article class="coupon-card" data-coupon-id="japanese-food" data-coupon-name="日料券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/bento.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>日料券</h3>
+                                    <div>
+                                        <h3>日料券</h3>
+                                        <button class="give-coupon" aria-label="送给楚楚一张日料券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张日料券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给楚楚一张日料券">送一张</button>
                                 </div>
                             </article>
                         </div>
                     </section>
-                    <section data-wallet="高老师" aria-label="高老师的餐券" hidden>
+                    <section data-wallet="高老师" aria-labelledby="gao-wallet-title">
+                        <h2 id="gao-wallet-title" class="section-title wallet-title">高老师的餐券</h2>
                         <div class="coupon-grid">
                             <article class="coupon-card" data-coupon-id="ice-cream" data-coupon-name="冰淇凌券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/ice-cream.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>冰淇凌券</h3>
+                                    <div>
+                                        <h3>冰淇凌券</h3>
+                                        <button class="give-coupon" aria-label="送给高老师一张冰淇凌券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张冰淇凌券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给高老师一张冰淇凌券">送一张</button>
                                 </div>
                             </article>
                             <article class="coupon-card" data-coupon-id="gao-milk-tea" data-coupon-name="奶茶券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/milk-tea.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>奶茶券</h3>
+                                    <div>
+                                        <h3>奶茶券</h3>
+                                        <button class="give-coupon" aria-label="送给高老师一张奶茶券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张奶茶券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给高老师一张奶茶券">送一张</button>
                                 </div>
                             </article>
                             <article class="coupon-card" data-coupon-id="gao-meal" data-coupon-name="吃饭券">
                                 <div class="ticket-main">
                                     <img class="food-stamp" src="assets/meal.webp" alt="" width="128" height="128" loading="lazy">
-                                    <h3>吃饭券</h3>
+                                    <div>
+                                        <h3>吃饭券</h3>
+                                        <button class="give-coupon" aria-label="送给高老师一张吃饭券">送一张</button>
+                                    </div>
                                 </div>
                                 <div class="ticket-stub">
                                     <p class="balance">可用 <strong class="quantity-display">…</strong> 张</p>
                                     <button class="use-coupon" aria-label="用一张吃饭券去吃" disabled>用券去吃</button>
-                                    <button class="give-coupon" aria-label="送给高老师一张吃饭券">送一张</button>
                                 </div>
                             </article>
                         </div>
