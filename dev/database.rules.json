@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "coupons": { ".read": true, ".write": true },
+    "logs": { ".read": true, ".write": true },
+    "messages": { ".read": true, ".write": true, ".indexOn": ["timestamp"] }
+  }
+}

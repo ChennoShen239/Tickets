@@ -1,65 +1,36 @@
-# 奖励兑换券管理系统
+# 两个人的餐券
 
-一个简单而优雅的奖励兑换券管理系统，使用 Firebase 实时数据库存储数据。
+楚楚和高老师可以给对方送一张餐券，附上一句话。想去吃的时候，用掉一张就好。[打开餐券夹](https://chennoshen239.github.io/Tickets/)
 
-## 功能特点
+## 送券和用券
 
-- 🎟️ 奖券管理
-  - 支持多种奖券类型
-  - 实时显示奖券数量
-  - 增加/减少奖券数量
-  - 使用奖券功能
+1. 首次打开时选自己的名字。这部手机会记住选择，下次直接打开自己的餐券夹。
+2. 点「送餐券给对方」，选好券种，可以写一句赠言。同一人的同种券合并计数，每次赠言保存在卡片的「赠送记录」里。
+3. 决定去享用美食时点「用券去吃」，余额扣一张。日历可以查看当天送出和使用的餐券，留言板保留两个人的留言和回复。
 
-- 📅 日历功能
-  - 直观的日历界面
-  - 显示奖券使用记录
-  - 日期选择功能
-  - 当天日期高亮显示
+保存成功后，送券的数字会像盖章一样落下，用券时右侧票根会撕开。设备开启「减少动态效果」时，余额直接更新。
 
-- 🎨 界面设计
-  - 响应式布局
-  - 深色/浅色主题切换
-  - 平滑的动画效果
-  - 优雅的悬停效果
+## 本地开发
 
-- 🔄 实时同步
-  - 使用 Firebase 实时数据库
-  - 数据自动同步
-  - 操作记录保存
+先在仓库根目录启动网页服务，需要 Python 3。
 
-## 技术栈
-
-- HTML5
-- CSS3 (Tailwind CSS)
-- JavaScript
-- Firebase Realtime Database
-
-## 本地运行
-
-1. 克隆仓库
-```bash
-git clone git@github.com:ChennoShen239/Tickets.git
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-2. 打开 `index.html` 文件
-直接在浏览器中打开 `index.html` 文件即可运行
+要测试送券、用券或留言，在第二个终端从仓库根目录启动 Firebase 模拟器。需要 Node.js 18 或更高版本（含 npx）和 Java 11 或更高版本。
 
-## 配置说明
+```sh
+cd dev
+npx --yes firebase-tools@13.35.1 emulators:start --only database --project demo-tickets --import=.data --export-on-exit
+```
 
-项目使用 Firebase 实时数据库，配置信息已包含在代码中。如需修改，请更新 `firebaseConfig` 对象中的配置信息。
+打开[本地测试页](http://127.0.0.1:8765/?emulator=1)。首次启动时余额为零。按 Ctrl+C 正常关闭模拟器会把测试数据保存到 `dev/.data/`，下次启动时恢复。
 
-## 使用说明
+省略 `?emulator=1` 会连接线上 Firebase，共享餐券、日历和历史留言。在该模式下送券、用券或留言会更新两个人看到的实际数据。[本地页面查看共享留言](http://127.0.0.1:8765/#notes)
 
-1. 增加奖券数量：点击奖券卡片上的 "+" 按钮
-2. 减少奖券数量：点击奖券卡片上的 "-" 按钮
-3. 使用奖券：点击奖券卡片底部的 "使用一张" 按钮
-4. 查看记录：在日历中选择日期查看当天的奖券使用记录
-5. 切换主题：点击右上角的主题切换按钮
+## 部署
 
-## 贡献
+GitHub Pages 从 `main` 分支的仓库根目录发布静态页面，无需构建。网页从 Firebase Realtime Database 同步数据，页面结构、样式和交互分别在 `index.html`、`tickets.css` 和 `tickets.js` 中。Firebase 连接配置也在 `tickets.js`。若线上数据库返回 HTTP 423 且提示 `has been deactivated`，项目管理员可到 [Firebase 控制台](https://console.firebase.google.com/project/tickets-91f95/database) 查看实例状态。
 
-欢迎提交 Issue 和 Pull Request 来改进这个项目。
-
-## 许可证
-
-MIT License 
+[MIT 许可证](LICENSE)
